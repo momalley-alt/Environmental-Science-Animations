@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environmental Science Animations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3F6F2;
+    --ink: #1B2A24;
+    --muted: #52635A;
+    --line: #D3DDD5;
+    --hover: #E4EDE6;
+
+    /* section colors */
+    --green: #4F7A35;
+    --blue: #2C6E8A;
+    --gold: #A8781F;
+    --gray: #5A6470;
+
+    /* ground cross-section */
+    --grass: #5E8C3A;
+    --topsoil: #5B4330;
+    --subsoil: #9A7650;
+    --groundwater: #3E7F99;
+    --bedrock: #8A8F8A;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121A17;
+      --ink: #E4ECE6;
+      --muted: #9DB0A5;
+      --line: #2A3833;
+      --hover: #1C2823;
+      --green: #8DBA6C;
+      --blue: #6FB3CF;
+      --gold: #D9A94E;
+      --gray: #A3ADB8;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 54rem;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  @media (min-width: 640px) { .wrap { padding: 0 32px; } }
+
+  /* ---------- Header ---------- */
+  header { padding-top: 3.5rem; }
+  h1 {
+    font-family: "Young Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 8vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .teacher {
+    margin: 1rem 0 0;
+    font-size: 1.125rem;
+    color: var(--muted);
+  }
+  .ground {
+    display: block;
+    width: 100%;
+    height: 48px;
+    margin-top: 2.25rem;
+  }
+  @media (min-width: 640px) { .ground { height: 72px; } }
+  .ground .grass { fill: var(--grass); }
+  .ground .topsoil { fill: var(--topsoil); }
+  .ground .subsoil { fill: var(--subsoil); }
+  .ground .groundwater { fill: var(--groundwater); }
+  .ground .bedrock { fill: var(--bedrock); }
+
+  /* ---------- Sections ---------- */
+  main.wrap { padding: 2.75rem 16px 4rem; }
+  @media (min-width: 640px) { main.wrap { padding: 3.25rem 32px 5rem; } }
+
+  section { margin-bottom: 2.75rem; }
+  section.green { --unit: var(--green); }
+  section.blue  { --unit: var(--blue); }
+  section.gold  { --unit: var(--gold); }
+  section.gray  { --unit: var(--gray); }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: "Young Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+  }
+  h2::before {
+    content: "";
+    flex: none;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 2px;
+    background: var(--unit);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 640px) {
+    ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2rem;
+      border-top: 0;
+    }
+    li:nth-child(-n+2) { border-top: 1px solid var(--line); }
+  }
+  li { border-bottom: 1px solid var(--line); }
+
+  li a {
+    position: relative;
+    display: block;
+    padding: 0.85rem 0.5rem 0.85rem 1.15rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+  }
+  li a::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 50%;
+    width: 4px;
+    height: 1.1em;
+    transform: translateY(-50%);
+    border-radius: 2px;
+    background: var(--unit);
+  }
+  li a:hover {
+    background: var(--hover);
+    text-decoration: underline;
+    text-decoration-color: var(--unit);
+    text-underline-offset: 0.2em;
+  }
+  li a:focus-visible {
+    outline: 3px solid var(--unit);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Environmental Science<br>Animations</h1>
+    <!-- EDIT: put your name and room number here -->
+    <p class="teacher">Your Name, Room 000</p>
+  </div>
+
+  <!-- A cross-section of the ground: grass, topsoil, subsoil, groundwater, bedrock -->
+  <svg class="ground" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <path class="grass" d="M0 10 C120 4 240 14 360 9 S600 3 720 10 S960 16 1080 8 S1170 6 1200 9 V90 H0 Z"/>
+    <path class="topsoil" d="M0 18 C140 13 280 24 420 18 S700 12 840 19 S1080 25 1200 17 V90 H0 Z"/>
+    <path class="subsoil" d="M0 36 C160 30 300 42 460 35 S760 28 900 37 S1100 43 1200 34 V90 H0 Z"/>
+    <path class="groundwater" d="M0 56 C180 51 340 61 520 55 S820 49 980 57 S1140 61 1200 54 V90 H0 Z"/>
+    <path class="bedrock" d="M0 72 C200 68 380 77 560 71 S880 66 1040 73 S1160 76 1200 71 V90 H0 Z"/>
+  </svg>
+</header>
+
+<main class="wrap">
+
+<!--
+  HOW TO ADD AN ANIMATION
+  1. Upload the animation to GitHub as   folder-name/index.html
+  2. Copy one <li> line below, then change the folder name and the title:
+       <li><a href="folder-name/">Title students will see</a></li>
+     Keep the slash after the folder name.
+
+  HOW TO ADD A SECTION
+  Copy a whole <section> ... </section> block and change the heading.
+  Section colors you can use: green, blue, gold, gray.
+
+  The entries below are examples. Replace them with your own.
+-->
+
+  <section class="green">
+    <h2>Ecosystems</h2>
+    <ul>
+      <li><a href="food-webs/">Food Webs and Energy Flow</a></li>
+      <li><a href="ecological-succession/">Ecological Succession</a></li>
+      <li><a href="invasive-species/">Biodiversity and Invasive Species</a></li>
+    </ul>
+  </section>
+
+  <section class="blue">
+    <h2>Earth's Cycles</h2>
+    <ul>
+      <li><a href="water-cycle/">The Water Cycle</a></li>
+      <li><a href="carbon-cycle/">The Carbon Cycle</a></li>
+      <li><a href="nitrogen-cycle/">The Nitrogen Cycle</a></li>
+    </ul>
+  </section>
+
+  <section class="gold">
+    <h2>Energy and Resources</h2>
+    <ul>
+      <li><a href="renewable-energy/">Renewable vs. Nonrenewable Energy</a></li>
+      <li><a href="wind-turbines/">How a Wind Turbine Works</a></li>
+    </ul>
+  </section>
+
+  <section class="gray">
+    <h2>Pollution and Solutions</h2>
+    <ul>
+      <li><a href="acid-rain/">Acid Rain</a></li>
+      <li><a href="algal-blooms/">Algal Blooms and Dead Zones</a></li>
+    </ul>
+  </section>
+
+</main>
+
+</body>
+</html>
